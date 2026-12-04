@@ -8,11 +8,11 @@
 
 # What is done within this script:
 
-# We calculate and visualise the decadal trends in the timing of mean and peak
-# vector and virus suitability throughout the year from historical to future 
-# time periods. In doing so, we compare historical phenology trends based on 
-# factual and counterfactual scenarios, which allows us to disentangle the 
-# relative impacts of climate and land-use changes. Additionally, we compare 
+# We calculate and visualise the decadal trends in the timing of mean and 
+# upper-end vector and virus suitability throughout the year from historical 
+# to future time periods. In doing so, we compare historical phenology trends 
+# based on factual and counterfactual scenarios, which allows us to disentangle 
+# the relative impacts of climate and land-use changes. Additionally, we compare 
 # future phenology trends across three different climate and land-use scenarios 
 # (ssp126, ssp37, ssp585), representing different potential environmental 
 # trajectories.
@@ -68,12 +68,12 @@ WNV_occ_prob_noclim_nolanduse_ens <- terra::rast("output_data/results/postproces
 
 # b) Calculate decadal trends --------------------------------------------------
 
-# Create a vector indicating the mathematical operations to extract peak and mean 
-# occurrence probabilities
-operations <- c("Peak", "Mean")
+# Create a vector indicating the mathematical operations to extract upper-end 
+# and mean occurrence probabilities
+operations <- c("Upper-end", "Mean")
 
 
-for (o in operations) { # Loop over the 95th percentile and mean functions
+for (o in operations) { # Loop over the 95th percentile (upper-end) and mean functions
   
   print(o)
   
@@ -104,11 +104,11 @@ for (o in operations) { # Loop over the 95th percentile and mean functions
   
   
   # Choose the appropriate function
-  if (o == "Peak") { fun <- percentile_95 
+  if (o == "Upper-end") { fun <- percentile_95 
   } else if (o == "Mean") { fun <- mean_na_rm
   }
   
-  # Calculate mean or 95th percentile (peak) occurrence probability across the 
+  # Calculate mean or 95th percentile (upper-end) occurrence probability across the 
   # study area (EU/EEA) for each month and create a data frame with the 
   # calculated information (under the factual and counterfactual scenarios)
   print("Calculating - Ixodes ricinus; Factual prediction")
@@ -257,7 +257,7 @@ for (o in operations) { # Loop over the 95th percentile and mean functions
   
 # d) Save resulting data frame -------------------------------------------------
   
-  # Save the data frame containing the monthly mean and peak occurrence probabilities
+  # Save the data frame containing the monthly mean and upper-end occurrence probabilities
   # per decade for each vector/virus
   save(aggregated_df_past, file = paste0("output_data/results/decadal_trends/decadal_trends_past_vector_virus_",o,".RData"))
   
@@ -303,9 +303,9 @@ WNV_occ_prob_clim_landuse_ens_fut_ssp585 <- terra::rast(paste0("output_data/resu
 
 # b) Calculate decadal trends --------------------------------------------------
 
-# Create a vector indicating the mathematical operations to extract peak and mean 
-# occurrence probabilities
-operations <- c("Peak", "Mean")
+# Create a vector indicating the mathematical operations to extract upper-end 
+# and mean occurrence probabilities
+operations <- c("Upper-end", "Mean")
 
 # Generate time information
 dates <- seq(as.Date("2020-01-01"), as.Date("2059-12-01"), by = "month")
@@ -326,7 +326,7 @@ names(WNV_occ_prob_clim_landuse_ens_fut_ssp585) <- dates
 
 
 
-for (o in operations) { # Loop over the 95th percentile and mean functions
+for (o in operations) { # Loop over the 95th percentile (upper-end) and mean functions
   
   print(o)
   
@@ -472,7 +472,7 @@ for (o in operations) { # Loop over the 95th percentile and mean functions
   
 # d) Save resulting data frame -------------------------------------------------
   
-  # Save the data frame containing the monthly mean and peak occurrence probabilities
+  # Save the data frame containing the monthly mean and upper-end occurrence probabilities
   # per decade for each vector/virus
   save(aggregated_df_fut, file = paste0("output_data/results/decadal_trends/decadal_trends_fut_vector_virus_",o,".RData"))
   
@@ -491,11 +491,11 @@ for (o in operations) { # Loop over the 95th percentile and mean functions
 
 # a) Prepare data frame for visualisation --------------------------------------
 
-# Create a vector indicating the mathematical operations to extract peak and mean 
-# occurrence probabilities
-operations <- c("Peak", "Mean")
+# Create a vector indicating the mathematical operations to extract upper-end 
+# and mean occurrence probabilities
+operations <- c("Upper-end", "Mean")
 
-for (o in operations) { # Loop over the peak and mean functions
+for (o in operations) { # Loop over the upper-end and mean functions
   
   print(o)
   
@@ -773,4 +773,4 @@ for (o in operations) { # Loop over the peak and mean functions
   
   
   
-} # Close the loop over the peak and mean functions
+} # Close the loop over the upper-end and mean functions

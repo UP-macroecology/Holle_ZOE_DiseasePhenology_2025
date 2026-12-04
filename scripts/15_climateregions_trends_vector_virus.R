@@ -8,12 +8,12 @@
 
 # What is done within this script:
 
-# We calculate and visualise the decadal trends in the timing of mean and peak
-# vector and virus suitability throughout the year for three different decades 
-# (1970s, 2010s, 2050s), separately for the major Köppen-Geiger climate classes 
-# (Arid, Temperate, Continental, and Polar). Historical predictions are based on 
-# factual climate and land-use changes, while future predictions consider three
-# different socio-economic scenarios. As climate zones in Europe have shifted 
+# We calculate and visualise the decadal trends in the timing of mean and 
+# upper-end vector and virus suitability throughout the year for three different 
+# decades (1970s, 2010s, 2050s), separately for the major Köppen-Geiger climate 
+# classes (Arid, Temperate, Continental, and Polar). Historical predictions are 
+# based on factual climate and land-use changes, while future predictions consider 
+# three different socio-economic scenarios. As climate zones in Europe have shifted 
 # over the past decades, we use the Köppen-Geiger classification map corresponding
 # to each target decade.
 
@@ -281,32 +281,40 @@ WNV_joined <- bind_rows(WNV_joined_1991_2019, WNV_joined_1970_1990)
 
 
 
-# Create a vector indicating the mathematical operations to extract peak and mean 
-# occurrence probabilities
-operations <- c("Peak", "Mean")
+# Create a vector indicating the mathematical operations to extract upper-end 
+# and mean occurrence probabilities
+operations <- c("Upper-end", "Mean")
 
 
-for (o in operations) { # Loop over the peak and mean functions
+for (o in operations) { # Loop over the upper-end (95th percentile) and mean functions
   
   print(o)
   
-  # Calculate the mean habitat suitability across Europe per climate region
+  # Calculate the mean and upper-end habitat suitability across Europe per climate region
   # for each month per year
   I_ricinus_summary <- I_ricinus_joined %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   C_pipiens_summary <- C_pipiens_joined %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE), 
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   TBE_summary <- TBE_joined %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   WNV_summary <- WNV_joined %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   
   # Add the name of the vector species and virus to the data frame
@@ -344,7 +352,7 @@ for (o in operations) { # Loop over the peak and mean functions
   # climate region
   aggregated_df_past <- combined_df %>%
     group_by(clim_region, decade, month, species, scenario) %>%
-    summarise(occ_probability = if (o == "Peak") quantile(mean_probability, 0.95, na.rm = TRUE)
+    summarise(occ_probability = if (o == "Upper-end") mean(upperend_probability, na.rm = TRUE)
               else if (o == "Mean") mean(mean_probability, na.rm = TRUE),
               .groups = "drop")
   
@@ -375,7 +383,7 @@ for (o in operations) { # Loop over the peak and mean functions
   # Save the resulting data frame
   save(aggregated_df_past, file = paste0("output_data/results/climateregions_trends/climateregions_trends_past_vector_virus_",o,".RData"))
   
-} # Close the loop over the peak and mean functions
+} # Close the loop over the upper-end and mean functions
 
 
 
@@ -621,9 +629,9 @@ WNV_joined_ssp370 <- WNV_occ_prob_clim_landuse_ens_fut_df_long_ssp370 %>%
 WNV_joined_ssp585 <- WNV_occ_prob_clim_landuse_ens_fut_df_long_ssp585 %>%
   inner_join(df_clim_eur_2041_2070_ssp585, by = c("x", "y"))
 
-# Create a vector indicating the mathematical operations to extract peak and mean 
-# occurrence probabilities
-operations <- c("Peak", "Mean")
+# Create a vector indicating the mathematical operations to extract upper-end 
+# and mean occurrence probabilities
+operations <- c("Upper-end", "Mean")
 
 
 for (o in operations) { # Loop over the peak and mean functions
@@ -634,51 +642,75 @@ for (o in operations) { # Loop over the peak and mean functions
   # for each month per year
   I_ricinus_summary_ssp126 <- I_ricinus_joined_ssp126 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   I_ricinus_summary_ssp370 <- I_ricinus_joined_ssp370 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   I_ricinus_summary_ssp585 <- I_ricinus_joined_ssp585 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   C_pipiens_summary_ssp126 <- C_pipiens_joined_ssp126 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   C_pipiens_summary_ssp370 <- C_pipiens_joined_ssp370 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   C_pipiens_summary_ssp585 <- C_pipiens_joined_ssp585 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   TBE_summary_ssp126 <- TBE_joined_ssp126 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   TBE_summary_ssp370 <- TBE_joined_ssp370 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   TBE_summary_ssp585 <- TBE_joined_ssp585 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   WNV_summary_ssp126 <- WNV_joined_ssp126 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   WNV_summary_ssp370 <- WNV_joined_ssp370 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   WNV_summary_ssp585 <- WNV_joined_ssp585 %>%
     group_by(clim_region, year, month) %>%
-    summarise(mean_probability = mean(probability, na.rm = TRUE), .groups = "drop")
+    summarise(mean_probability = mean(probability, na.rm = TRUE),
+              upperend_probability = quantile(probability, 0.95, na.rm = TRUE),
+              .groups = "drop")
   
   # Add the name of the vector species and virus to the data frame
   I_ricinus_summary_ssp126 <- I_ricinus_summary_ssp126 %>%
@@ -747,7 +779,7 @@ for (o in operations) { # Loop over the peak and mean functions
   # climate region
   aggregated_df_fut <- combined_df %>%
     group_by(clim_region, decade, month, species, scenario) %>%
-    summarise(occ_probability = if (o == "Peak") quantile(mean_probability, 0.95, na.rm = TRUE)
+    summarise(occ_probability = if (o == "Upper-end") mean(upperend_probability, na.rm = TRUE)
               else if (o == "Mean") mean(mean_probability, na.rm = TRUE),
               .groups = "drop")
   
@@ -779,7 +811,7 @@ for (o in operations) { # Loop over the peak and mean functions
   # Save the resulting data frame
   save(aggregated_df_fut, file = paste0("output_data/results/climateregions_trends/climateregions_trends_fut_vector_virus_",o,".RData"))
   
-} # Close the loop over the peak and mean functions
+} # Close the loop over the upper-end and mean functions
 
 
 
@@ -1034,11 +1066,11 @@ ggsave("output_data/plots/climateregions_trends/mainclimate_regions_Europe_ssp58
 
 # a) Prepare data frames for plotting ------------------------------------------
   
-# Create a vector indicating the mathematical operations to extract peak and mean 
-# occurrence probabilities
-operations <- c("Peak", "Mean")
+# Create a vector indicating the mathematical operations to extract upper-end 
+# and mean occurrence probabilities
+operations <- c("Upper-end", "Mean")
 
-for (o in operations) { # Loop over the peak and mean functions
+for (o in operations) { # Loop over the upper-end (95th percentile) and mean functions
   
   print(o)
   
@@ -1251,7 +1283,7 @@ for (o in operations) { # Loop over the peak and mean functions
   ggsave(paste0("output_data/plots/climateregions_trends/climateregions_trends_vector_virus_ssp585_",o,".png"), width = 11.5, height = 11)
   
   
-} # Close the loop over the peak and mean functions
+} # Close the loop over the upper-end and mean functions
 
 
 

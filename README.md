@@ -1,4 +1,4 @@
-# Past and future phenology changes of zoonotic vector-borne diseases under climate and land-use change
+# Contrasting climate and land-use effects on the distribution and seasonality of vector-borne diseases in Europe
 
 Valén Holle<sup>1</sup>, Raphaëlle Klitting<sup>2</sup>, Nadja Kabisch<sup>3</sup>, Damaris Zurell<sup>1</sup>
 
@@ -116,13 +116,13 @@ We visualise the distribution trends of the vectors and viruses for specific tar
 ### 14 - Decadal trends in phenology intensity
 script [14](https://github.com/UP-macroecology/Holle_ZOE_DiseasePhenology_2025/blob/main/scripts/14_decadal_trends_vector_virus.R)
 
-We calculate and visualise decadal trends in the timing of mean and peak vector and virus suitability throughout the year from historical to future time periods. In doing so, we compare historical phenology trends based on factual and counterfactual scenarios, allowing us to disentangle the relative impacts of climate and land-use changes. We also compare future phenology trends across three different socio-economic scenarios (ssp126, ssp37, ssp585), representing different potential environmental trajectories.
+We calculate and visualise decadal trends in the timing of mean and upper-end vector and virus suitability throughout the year from historical to future time periods. In doing so, we compare historical phenology trends based on factual and counterfactual scenarios, allowing us to disentangle the relative impacts of climate and land-use changes. We also compare future phenology trends across three different socio-economic scenarios (ssp126, ssp37, ssp585), representing different potential environmental trajectories.
 
 
 ### 15 - Decadal trends in phenology intensity per Köppen-Geiger climate region
 script [15](https://github.com/UP-macroecology/Holle_ZOE_DiseasePhenology_2025/blob/main/scripts/15_climateregions_trends_vector_virus.R)
 
-We calculate and visualise the decadal trends in the timing of mean and peak vector and virus suitability throughout the year, separately for the major Köppen-Geiger climate classes. Historical predictions are based on factual climate and land-use changes, while future predictions consider the three different socio-economic scenarios. As climate zones in Europe have shifted over the past decades, we use the Köppen-Geiger classification map corresponding to each target decade (1970s, 2010s, 2050s).
+We calculate and visualise the decadal trends in the timing of mean and upper-end vector and virus suitability throughout the year, separately for the major Köppen-Geiger climate classes. Historical predictions are based on factual climate and land-use changes, while future predictions consider the three different socio-economic scenarios. As climate zones in Europe have shifted over the past decades, we use the Köppen-Geiger classification map corresponding to each target decade (1970s, 2010s, 2050s).
 
 ### 16 - Decadal trends in phenology duration
 script [16](https://github.com/UP-macroecology/Holle_ZOE_DiseasePhenology_2025/blob/main/scripts/16_duration_trends_vector_virus.R)
